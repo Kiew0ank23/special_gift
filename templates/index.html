@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Treasure 💞</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Body & Gradient ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding-top: 100px;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .typing-container {
+      max-width: 800px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      color: #fff;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    /* ===== Trái tim ===== */
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 1.5rem;
+      opacity: 0.7;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      50% { transform: translateY(-20px) rotate(10deg); opacity: 1; }
+      100% { transform: translateY(0) rotate(-10deg); opacity: 0.8; }
+    }
+
+    /* ===== Ảnh trôi nổi ===== */
+    .floating-img {
+      position: absolute;
+      pointer-events: none;
+      transition: transform 2s ease-in-out;
+      animation: drift 8s ease-in-out infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+      100% { transform: translateY(0) rotate(-10deg); }
+    }
+
+    /* ===== Xe máy ===== */
+    #bike-scene {
+      width: 250px;
+      position: relative;
+      animation: none;
+    }
+    @keyframes driveIn {
+      0% { opacity: 0; transform: translateX(-500%) translateY(0) scale(0.9); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+    @keyframes buzz {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ===== Bubble kiểu truyện tranh ===== */
+    .speech-bubble {
+      position: absolute;
+      bottom: 27%;
+      left: 35%;
+      max-width: 500px;
+      padding: 20px 25px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #000;
+      font-weight: 500;
+      font-size: 1.3rem;
+      border-radius: 25px;
+      border: 2px solid #ff69b4;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.6s ease-out;
+      pointer-events: none;
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 20px;
+      width: 0;
+      height: 0;
+      border: 10px solid transparent;
+      border-top-color: rgba(255,255,255,0.85);
+    }
+    #third-screen {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: transparent;
+      
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 5%;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #bike-third {
+      width: 250px;
+      position: fixed;
+      bottom: 25%;
+      left: -400px;
+      transform: scale(1.1);
+      opacity: 0;
+      transition: none;
+      animation: driveIn 1.5s ease-out forwards;
+      z-index: 999;
+      
+    }
+    .third-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      margin-right: 200px;
+      transform: translateY(-50px); /* nâng cả khối lên */
+      z-index: 10;
+    }
+
+    /* Tiêu đề “Hành trình Day 1” */
+    .day-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.7);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.5s ease forwards 1.5s;
+      margin-right: 150px;
+      
+    }
+    /* Khung video */
+    .video-frame {
+      width: 520px;
+      height: 320px;
+      border-radius: 25px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 0 20px rgba(255, 105, 180, 0.3),
+        0 0 60px rgba(255, 182, 193, 0.4);
+      
+      margin-top: 25px;
+      margin-right: 150px;
+      
+      opacity: 0;
+      transform: translateY(40px) scale(0.9);
+      
+    }
+    @keyframes videoAppear {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .third-content.active .video-frame {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow:
+        0 0 25px rgba(255, 105, 180, 0.5),
+        0 0 80px rgba(255, 182, 193, 0.7);
+    }
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 25px;
+      border: 3px solid transparent;
+      background: linear-gradient(135deg, rgba(255,182,193,0.8), rgba(255,105,180,0.5)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      animation: glowing 3s linear infinite;
+    }
+    @keyframes glowing {
+      0% { opacity: 0.8; box-shadow: 0 0 15px rgba(255,105,180,0.4); }
+      50% { opacity: 1; box-shadow: 0 0 40px rgba(255,182,193,0.8); }
+      100% { opacity: 0.8; box-shadow: 0 0 15px rgba(255,105,180,0.4); }
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 25px;
+      filter: brightness(1.05) contrast(1.1) saturate(1.2);
+      transition: transform 0.8s ease, opacity 1s ease;
+      opacity: 0; /* ẩn hoàn toàn ban đầu */
+    }
+    .video-frame.show-video video {
+      opacity: 1; /* chỉ hiện sau khi animation khung bắt đầu */
+    }
+    .video-frame:hover video {
+      transform: scale(1.05);
+    }
+
+    /* Animation */
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    #bike-third {
+      width: 250px;
+      position: fixed;
+      bottom: 25%;
+      left: -400px;
+      transform: scale(1.1);
+      opacity: 0;
+      transition: all 1s ease-in-out;
+      z-index: 999;
+    }
+    @keyframes driveIn {
+      0% { opacity: 0; transform: translateX(-500%) scale(0.9); }
+      100% { opacity: 1; transform: translateX(0) scale(1.1); }
+    }
+    /* ===== Fade in/out ===== */
+    .fade-out { opacity: 0; transition: opacity 1s ease; }
+    .fade-in { opacity: 1; transition: opacity 1s ease; }
+    @keyframes slideText {
+      0% { transform: translateX(-50px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    #bike-text {
+      animation: slideText 1s ease forwards;
+    }
+    .petal {
+      position: fixed;
+      font-size: 1.5rem;
+      animation: explode 2s ease-out forwards;
+    }
+    @keyframes explode {
+      from { transform: scale(0) rotate(0deg); opacity: 1; }
+      to { transform: scale(2) rotate(720deg); opacity: 0; }
+    }
+    #fourth-screen {
+      opacity: 0;
+    }
+    #next-btn-3 {
+      pointer-events: auto;
+      z-index: 20; /* cao hơn third-content */
+      display: none; /* ẩn ban đầu */
+    }
+    /* ==== Hiệu ứng zoom + fade cho màn hình 3 ==== */
+    .zoom-fade-out {
+      animation: zoomFadeOut 1.5s forwards;
+    }
+
+    @keyframes zoomFadeOut {
+      0% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        filter: brightness(1);
+      }
+      40% {
+        transform: scale(1.1) translateY(-15px);
+        opacity: 0.9;
+        filter: brightness(1.2);
+      }
+      70% {
+        transform: scale(1.2) translateY(-25px);
+        opacity: 0.5;
+        filter: brightness(1.4);
+      }
+      100% {
+        transform: scale(1.4) translateY(-30px);
+        opacity: 0;
+        filter: brightness(1.6);
+      }
+    }
+
+    /* ==== Particle Burst ==== */
+    .particle {
+      position: absolute;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: particleMove 1s forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes particleMove {
+      0% {
+        transform: scale(0) translate(0,0) rotate(0deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==== Fade-in màn hình 4 ==== */
+    .fade-in-screen {
+      opacity: 0;
+      animation: fadeInScreen 1.5s forwards;
+    }
+
+    @keyframes fadeInScreen {
+      0% { 
+        opacity: 0;
+        transform: scale(0.97); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: scale(1.01); 
+      }
+      100% { 
+        opacity: 1; 
+        transform: scale(1); 
+      }
+    }
+    /* ==== Khung hình 4 ==== */
+    .fourth-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding-top: 6vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6rem;
+      overflow: hidden;
+    }
+
+    /* Tiêu đề */
+    .fourth-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      margin-top: 10px;
+      color: #ffffff; /* màu trắng sáng */
+      text-shadow: 0 4px 12px rgba(255, 255, 255, 0.8); /* bóng sáng cho nổi bật */
+    }
+
+    /* Lưới ảnh (2 hàng x 3 cột) */
+    #location-wrapper {
+      width: 90%;
+      max-width: 1100px;
+      position: relative;
+      margin-bottom: 40px;
+      margin-top: 10px;
+    }
+    #location-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 20px;
+      justify-items: center;
+      align-items: center;
+      width: 80%;
+      margin: 30px auto 0 auto;
+    }
+    .place {
+      position: relative;
+    }
+
+    /* Ảnh địa điểm */
+    .location {
+      width: 200px;
+      height: 150px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1s ease;
+      box-shadow: 0 0 15px rgba(255, 192, 203, 0.5);
+      filter : blur(5px)
+    }
+    .location.show {
+      opacity: 1;
+      transform:  scale(1);
+      filter: blur(0);
+    }
+    .place-name{
+      position: absolute;
+      bottom: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: #ffffff; /* Thay đổi màu chữ thành trắng */
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), /* Hiệu ứng tỏa sáng nhẹ */
+                   0 0 15px rgba(255, 105, 180, 0.5); /* Tỏa sáng màu hồng nhạt hơn */
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .place-name.show{
+      opacity:1; 
+    }
+
+    /* Xe máy nhỏ */
+    #bike-fourth {
+      position: absolute;
+      width: 100px; /* nhỏ hơn */
+      bottom: 80px; /* gần lưới ảnh hơn */
+      left: 0;
+      transform: rotate(0deg);
+      transition: transform 0.3s ease;
+    }
+
+    /* Rung nhẹ */
+    .buzzing {
+      animation: buzz 0.1s linear infinite;
+    }
+
+    /* Chạy vào từ trái sang phải */
+    .driveIn {
+      animation: driveIn 6s linear forwards;
+    }
+    /* ==== Animation cho hiệu ứng Zoom & Fade Out của màn hình 4 ==== */
+    .fourth-screen.zoom-fade-heart-out {
+      animation: zoomFadeHeartOut 2.5s ease-out forwards; /* Thời gian 2.5 giây */
+    }
+
+    @keyframes zoomFadeHeartOut {
+      0% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+      50% { /* Nửa chừng, màn hình bắt đầu mờ và phóng to */
+        transform: scale(1.1) translateY(-10px);
+        opacity: 0.7;
+        filter: brightness(1.1); /* Làm sáng nhẹ */
+      }
+      80% { /* Gần cuối, màn hình rất mờ và phóng to */
+        transform: scale(1.25) translateY(-30px);
+        opacity: 0.1 ;
+        filter: brightness(1.5);
+      }
+      100% {
+        transform: scale(1.3) translateY(-30px);
+        opacity: 0;
+        pointer-events: none;
+        
+      }
+    }
+
+    /* ==== Hiệu ứng trái tim nổ (có thể dùng lại particle từ trước hoặc tạo mới) ==== */
+    /* Nếu muốn trái tim lớn hơn, rõ hơn khi nổ */
+    .exploding-heart {
+      position: fixed;
+      font-size: 2.5rem; /* Kích thước lớn hơn */
+      color: #ff69b4; /* Màu hồng */
+      opacity: 0;
+      animation: heartExplode 1.5s ease-out forwards;
+      pointer-events: none;
+      z-index: 10000; /* Đảm bảo nằm trên cùng */
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    @keyframes heartExplode {
+      0% {
+        transform: scale(0) translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      30% {
+        transform: scale(1) translateY(-10px) rotate(20deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.5) translateY(-100px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==== Hiệu ứng Fade In cho màn hình 5 ==== */
+    #fifth-screen {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      /* Di chuyển các style của div lồng lên đây */
+      background: transparent;
+      display: flex; /* Giữ nó ở dạng flex ngay từ đầu */
+      justify-content: center;
+      align-items: center;
+      transition: opacity 2s ease-in, transform 2s ease-in; /* Transition cho fade-in */
+      z-index: 9999;
+      transform: scale(0.98);
+      /* THÊM: Ẩn nó hoàn toàn khi không active */
+      display: none; /* Vẫn ẩn ban đầu */
+    }
+    #fifth-screen.fade-in {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      /* THÊM: Chỉ hiện display: flex khi fade-in */
+      display: flex; /* <-- QUAN TRỌNG: Thêm lại ở đây */
+          
+    }
+    #envelope-wrapper {
+      position: relative;
+      cursor: pointer;
+      transform: scale(0.8);
+      opacity: 0;
+      animation: envelopeFlyIn 2s ease-out forwards;
+      animation-delay: 0.5s;
+      width: 300px; /* Kích thước tổng thể của phong bì */
+      height: 200px;
+      perspective: 1000px; /* Để tạo hiệu ứng 3D */
+      z-index: 10;
+    }
+
+    @keyframes envelopeFlyIn {
+      0% { transform: scale(0.5) translateY(-200px) rotate(20deg); opacity: 0; }
+      60% { transform: scale(1.1) translateY(20px) rotate(-10deg); opacity: 1; }
+      100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    /* --- Phong bì CSS --- */
+    #css-envelope {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .body-envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #ffc0cb; /* Màu hồng nhạt cho thân phong bì */
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transform: translateZ(-5px); /* Đặt thân phong bì hơi lùi về sau */
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+    #envelope-wrapper.open .body-envelope {
+      opacity: 0;
+      pointer-events: none; /* Đảm bảo không còn tương tác */
+      z-index: 0;
+    }
+
+    .flap {
+      position: absolute;
+      background: #ffb6c1; /* Màu hồng đậm hơn cho các nắp */
+      border-radius: 5px;
+      transform-origin: bottom; /* Gấp từ dưới lên */
+      transition: transform 0.2s ease-in-out, background 0.2s ease, opacity 0.2s ease-in-out;
+      z-index: 2;
+    }
+    .flap.top-flap {
+      width: 100%;
+      height: 60%; /* Kích thước nắp trên */
+      top: 0;
+      left: 0;
+      background: #ffb6c1; /* Màu hồng đậm hơn cho các nắp */
+      border-radius: 5px; /* Giữ bo tròn */
+      transform-origin: top; /* Góc gấp từ trên xuống */
+      transform: rotateX(0deg); /* Ban đầu nắp ở trạng thái đóng (gập xuống) */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease-in-out, background 0.2s ease, opacity 0.2s ease-in-out;  /* Đảm bảo transition */
+      z-index: 5; /* Đảm bảo nó nằm trên thân phong bì khi đóng */
+    }
+    .flap.bottom-flap {
+      width: 100%;
+      height: 60%;
+      bottom: 0;
+      left: 0;
+      background: #ffc0cb; /* Cùng màu với thân phong bì */
+      clip-path: polygon(0 0, 100% 0, 50% 100%); /* Hình tam giác */
+      transform-origin: bottom;
+      transform: translateZ(10px); /* Đặt phía trước */
+      z-index: 2;
+    }
+    .flap.left-flap {
+      width: 50%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: #ffb6c1;
+      clip-path: polygon(100% 0, 100% 100%, 0 50%);
+      transform-origin: right;
+      transform: translateZ(5px);
+      z-index: 2;
+    }
+    .flap.right-flap {
+      width: 50%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      background: #ffb6c1;
+      clip-path: polygon(0 0, 0 100%, 100% 50%);
+      transform-origin: left;
+      transform: translateZ(5px);
+      z-index: 2;
+    }
+
+    .heart-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotateY(0deg) translateZ(15px); /* Đặt trên nắp và hơi cao hơn */
+      font-size: 2.5rem;
+      opacity: 1;
+      transition: all 0.2s ease-in-out;
+      z-index: 6;
+    }
+
+
+    /* --- Khi phong bì được mở (thêm class 'open' vào #envelope-wrapper) --- */
+    #envelope-wrapper.open .flap.top-flap {
+      transform: rotateX(180deg) translateZ(-50px); /* Nắp trên mở ra (xoay 180 độ lên trên) */
+      z-index: 0; /* Đảm bảo nó nằm trên nội dung thư */
+      opacity : 0;
+      pointer-events: none;
+      transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+    }
+    #envelope-wrapper.open .flap.bottom-flap,
+    #envelope-wrapper.open .flap.left-flap,
+    #envelope-wrapper.open .flap.right-flap {
+      opacity: 0;
+      pointer-events: none;
+      /* Có thể thêm transform nhỏ để chúng "bay" ra nhanh nếu muốn */
+    }
+
+    #envelope-wrapper.open .heart-seal {
+      opacity: 0; /* Ẩn dấu trái tim */
+      transform: translate(-50%, -50%) rotateY(90deg) translateZ(15px) scale(0);
+    }
+    #letter-card-background {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9) translateZ(0px);
+      width: 250%;
+      height: 250%;
+      background: #fffafa;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.8s ease-out;
+      z-index: 3; /* Z-index này phải cao hơn body-envelope và các flap khi mở */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    #envelope-wrapper.open #letter-card-background {
+      z-index: 100; /* Z-index rất cao để đảm bảo nó luôn nằm trên các nắp khi mở */
+      transform: translate(-50%, -50%) scale(0.5) translateZ(20px);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #envelope-wrapper.open #letter-content {
+      opacity: 1; /* Đảm bảo nội dung thư hiện rõ */
+      pointer-events: auto;
+      /* Animation cho letter-content đã có, vẫn giữ nguyên */
+    }
+
+    #envelope-wrapper.open #love-letter-content {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+      animation: letterContentAppear 0.8s ease-out forwards 0.3s;
+      display: block;
+    }
+
+    @keyframes letterContentAppear {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    #next-btn-4 {
+      pointer-events: none; 
+      opacity: 0; 
+      transform: translateY(20px) scale(0.95); /* Vị trí bắt đầu của hiệu ứng */
+      
+      /* Áp dụng transition cho cả opacity và transform để chuyển động mượt */
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+    }
+    #next-btn-4.show {
+      pointer-events: auto; /* Cho phép click */
+      z-index: 99999;      /* Đảm bảo nằm trên cùng */
+      opacity: 1;          /* Hiện rõ */
+      transform: translateY(0) scale(1); /* Trở về vị trí và kích thước gốc */
+    }
+    #sixth-screen {
+      display: none; /* Ẩn ban đầu */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      /* Các thuộc tính display: flex, justify-content, align-items được thêm khi nó hiện */
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      z-index: 10000; /* Z-index rất cao */
+      pointer-events: none; /* Rất quan trọng: Không cho tương tác khi đang ẩn */
+    }
+
+    /* Thêm một class để bật pointer-events khi màn hình 6 thực sự hiển thị */
+    #sixth-screen.active {
+        pointer-events: auto;
+    }
+
+    
+  </style>
+</head>
+<body>
+<audio id="voice-screen1" preload="auto">
+  <source src="static/voice_screen1.mp3" type="audio/mpeg">
+</audio>
+<audio id="voice-screen5" preload="auto">
+  <source src="static/voice_screen5.mp3" type="audio/mpeg">
+</audio>
+<audio id="background-music" preload="auto" autoplay>
+    <source src="static/nhacnen.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát audio.
+</audio>
+
+  <!-- Màn hình 1 -->
+
+  <div id="hearts-container"></div>
+  <div id="floating-images"></div>
+  <h1>💌 Chuyến đi đặc biệt của chúng mình 💌</h1>
+  <div class="typing-container"><span id="typing-text"></span></div>
+  <button id="next-btn" style="display:none; margin-top:20px; padding:10px 20px; font-size:1.1rem; border:none; border-radius:25px; background:#ff6b9d; color:white; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+    💕 Tiếp Tục 💕
+  </button>
+
+  <!-- Màn hình 2 -->
+  <div id="second-screen" style="display:none; text-align:center; margin-top:40px; position: relative;">
+    <img id="bike-scene" src="static/anh16.png" alt="Hai người trên xe máy">
+    <div id="speech-bubble" class="speech-bubble"></div>
+    
+    <button id="next-btn-2" style="display:none; margin-top:20px; padding:10px 20px; font-size:1.1rem; border:none; border-radius:25px; background:#ff6b9d; color:white; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2);margin-left: 35%;transition: opacity 1s ease; opacity: 0;">
+  💕 Tiếp Tục 💕
+    </button>
+  </div>
+  
+<!-- Màn hình 3 -->
+  <div id="third-screen" class="screen">
+    <img id="bike-third" src="static/anh16.png" alt="Hai người trên xe máy" >
+    <div id="bike-text" style="
+      position: absolute;
+      bottom: 85%; /* cao hơn bike */
+      left: 15%;   /* cùng x với bike */
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 1px 1px 5px #ff69b4;
+      opacity: 0;
+      transition: all 1s ease;
+      pointer-events: none;
+      width: 200px;      /* giới hạn chiều ngang để xuống dòng */
+      line-height: 1.3;  /* khoảng cách dòng */
+      
+    "></div>
+    <button id="next-btn-3" style="
+      position: absolute;
+      bottom: 75%; /* dưới text 1 chút */
+      left: 16%;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff6b9d;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      opacity: 0;          /* ẩn ban đầu */
+      transition: opacity 1s ease;
+    ">💕 Tiếp Tục 💕</button>
+    
+    <div class="third-content">
+      <h2 class="day-title">Ninh Bình Traveling 🚴‍♀️</h2>
+      <div class="video-frame">
+        <video id="trip-video" src="static/video.mp4" autoplay muted loop></video>
+      </div>
+      </div>
+    </div> 
+  <!-- Màn hình 4 -->
+  <div id="fourth-screen" class="screen" style="
+    display: none; /* Vẫn ẩn ban đầu */
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    text-align: center;
+    /* transition: opacity 1s ease; */ /* Bỏ transition này để không xung đột với animation */
+  ">
+    <div class = "fourth-inner">
+      <h2 class = "fourth-title">💖 Ninh Bình thật đẹp em nhỉ  💖</h2>
+      <div id="final-typing-text" style="
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.8rem;
+        color: #fff;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 105, 180, 0.5);
+        margin-top: -20px;
+        opacity: 0;
+      "></div>
+      <!-- Nút Tiếp tục mới -->
+      <button id="next-btn-4" style="
+        display: inline-block;
+        margin-top: 10px;
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg, #ff6b9d, #ffa5d8);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+      ">
+        💖 Đôi lời gửi đến em  💖
+      </button>
+      <div id="location-wrapper">
+      <div id="location-grid">
+        <div class="place">
+          <img class="location" data-idx="0" data-name="Chùa Bái Đính" src="static/baidinh.png" alt="Bái Đính">
+          <p class="place-name">Bái Đính</p>
+        </div>
+        <div class="place">
+          <img class="location" data-idx="1" data-name="Hang Múa" src="static/hangmua.png" alt="Hang Múa">
+          <p class="place-name">Hang Múa</p>
+        </div>
+        <div class="place">
+          <img class="location" data-idx="2" data-name="Cố đô Hoa Lư" src="static/hoalu.png" alt="Hoa Lư">
+          <p class="place-name">Hoa Lư</p>
+        </div>
+        <div class="place">
+          <img class="location" data-idx="3" data-name="Đầm Vân Long" src="static/vanlong.png" alt="Vân Long">
+          <p class="place-name">Vân Long</p>
+        </div>
+        <div class="place">
+          <img class="location" data-idx="4" data-name="Tam Cốc" src="static/tamcoc.png" alt="Tam Cốc">
+          <p class="place-name">Tam Cốc</p>
+        </div>
+        <div class="place">
+          <img class="location" data-idx="5" data-name="Tràng An" src="static/trangan.png" alt="Tràng An">
+          <p class="place-name">Tràng An</p>
+        </div>
+      </div>
+    </div>
+      <img id = "bike-fourth" src ="static/anh16.png" alt="Xe máy">               
+    
+    </div>
+  </div>
+  <!-- Màn hình 5 -->
+  <div id="fifth-screen">
+      <div id="envelope-wrapper">
+          <!-- Phong bì đóng -->
+          <div id="css-envelope" class="envelope-closed">
+              <div class="flap top-flap"></div>
+              <div class="flap bottom-flap"></div>
+              <div class="flap left-flap"></div>
+              <div class="flap right-flap"></div>
+              <div class="body-envelope"></div>
+              <div class="heart-seal">💖</div>
+              
+              <!-- Tấm thiệp/khung thư: Đây là phần nền trắng sẽ còn lại -->
+              <div id="letter-card-background" style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%) scale(0.9);
+                  width: 250%;
+                  height: 250%;
+                  background: #fffafa; /* Màu giấy thiệp -> Đây là background chính */
+                  border-radius: 10px;
+                  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                  opacity: 0;
+                  pointer-events: none;
+                  transition: all 0.8s ease-out;
+                  z-index: 3;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  flex-direction: column;
+              ">
+                  <!-- Nội dung bức thư - Được đặt bên trong tấm thiệp -->
+                  <div id="letter-content" style="
+                      width: 100%;
+                      height: 100%;
+                      padding: 25px;
+                      box-sizing: border-box;
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: space-between;
+                      align-items: center;
+                      text-align: center;
+                      opacity: 1;
+                      transition: opacity 0.5s ease-out;
+                      /* KHÔNG CÓ background Ở ĐÂY */
+                  ">
+                      <h3 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #e73c7e; margin-bottom: 15px; text-shadow: 1px 1px 3px rgba(0,0,0,0.1);">Gửi em, tình yêu của anh...</h3>
+                      <pre id="letter-typing-area" style="
+                          font-family: 'Poppins', sans-serif;
+                          color: #333;
+                          line-height: 1.7;
+                          font-size: 1.05rem;
+                          white-space: pre-wrap;
+                          flex-grow: 1;
+                          overflow-y: auto;
+                          text-align: center;
+                          margin-bottom: 20px;
+                      "></pre>
+                      <p style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; margin-top: 20px; color: #ff6b9d;">
+                          Yêu em rất nhiều,<br>Anh
+                      </p>
+                      <!-- Trái tim trang trí bên trong thư -->
+                      <div class="heart-decoration" style="position: absolute; top: 10px; right: 10px; font-size: 1.5rem; color: #ffb6c1; opacity: 0.6;">❤️</div>
+                      <div class="heart-decoration" style="position: absolute; bottom: 10px; left: 10px; font-size: 1.3rem; color: #ffb6c1; opacity: 0.5;">❤️</div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <!-- Màn hình 6 (Video kỷ niệm) -->
+  <div id="sixth-screen" style="
+    display: none; /* Ẩn ban đầu */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); /* Nền gradient giống body */
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Sẽ fade in khi hiện */
+    transition: opacity 1.5s ease-in-out;
+    z-index: 10000; /* Đảm bảo nằm trên cùng */
+  ">
+    <h2 style="
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      color: white;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 105, 180, 0.6);
+      margin-bottom: 40px;
+      transform: translateY(-30px); /* Nâng tiêu đề lên một chút */
+      opacity: 0;
+      animation: fadeUp 1.5s ease forwards 0.5s; /* Animation cho tiêu đề */
+    ">💖 Kỷ niệm ngọt ngào của chúng mình 💖</h2>
+
+    <div id="video-player-wrapper" style="
+      width: 80%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9; /* Giữ tỉ lệ 16:9 */
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.7), 0 0 60px rgba(255, 182, 193, 0.5);
+      position: relative;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: videoAppear 1.5s ease forwards 1s; /* Animation cho khung video */
+    ">
+      <!-- Đây là nơi video của bạn sẽ được nhúng -->
+      <!-- Thay thế 'YOUR_VIDEO_LINK_HERE' bằng link video thực tế của bạn -->
+      <iframe id="memories-video"
+              width="100%"
+              height="100%"
+              src="static/video1.mp4"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              style="position: absolute; top: 0; left: 0;">
+      </iframe>
+    </div>
+
+    <button id="restart-btn" style="
+      display: none; /* Ẩn ban đầu */
+      margin-top: 50px;
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 35px;
+      background: linear-gradient(45deg, #ffa5d8, #ff6b9d);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeUp 1.5s ease forwards 2s; /* Animation cho nút */
+    ">
+      💖 Bắt đầu lại nào! 💖
+    </button>
+  </div>
+    
+
+
+<!-- Nút tiếp tục màn hình 2 -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const bgMusic = document.getElementById('background-music');
+
+  const playlist = [
+    "static/nhacnen.mp3",
+    "static/baihat2.mp3", // Thay bằng đường dẫn file nhạc thứ 2 của bạn
+      
+  ];
+  let currentSongIndex = 0;
+
+  if (bgMusic) {
+    bgMusic.volume = 0.3; // Đặt âm lượng thành 30%
+
+    const playCurrentSong = () => {
+      bgMusic.src = playlist[currentSongIndex];
+      bgMusic.load();
+      bgMusic.play()
+        .then(() => {
+          console.log(`Đang phát: ${playlist[currentSongIndex]}`);
+        })
+        .catch(error => {
+          console.error("Lỗi khi phát nhạc:", error);
+        });
+    };
+
+    bgMusic.addEventListener('ended', () => {
+      console.log("Bài hát đã kết thúc, chuyển sang bài tiếp theo.");
+      currentSongIndex = (currentSongIndex + 1) % playlist.length;
+      playCurrentSong();
+    });
+    function duckBackgroundMusic() {
+        if (bgMusic) {
+            bgMusic.volume = 0.1; // Giảm âm lượng nhạc nền xuống 10%
+        }
+    }
+
+    function unduckBackgroundMusic() {
+        if (bgMusic) {
+            bgMusic.volume = 0.3; // Khôi phục âm lượng nhạc nền về 30%
+        }
+    }
+
+    // Về lý thuyết, 'autoplay' trong thẻ <audio> sẽ xử lý bài đầu tiên.
+    // Nếu bạn muốn đảm bảo hơn hoặc có vấn đề với autoplay, bạn có thể gọi:
+    // playCurrentSong(); // để chủ động bắt đầu phát bài đầu tiên
+  }
+});
+
+/* ===== Dòng chữ chạy màn hình 1 ===== */
+const content = "Chào cô gái bé nhỏ của anh 💖, chỉ còn một chút ngày nữa thôi là đến ngày đặc biệt của hai chúng ta rồi, anh vẫn còn nhớ như in những khoảnh khắc diễn ra trong ngày hôm đó, những ngày gần đây anh đã nghĩ ra ý tưởng này để tạo bất ngờ dành cho em, có vẻ em đã đoán ra được rùi nhỉ 😄. Nhưng em có nghĩ là anh sẽ làm điều này dành cho em không, đã có những lúc thứ này gây ra nhiều khó khăn cho anh rồi đấy, tuy nhiên cuối cùng anh vẫn vượt qua và hoàn thành nó, anh không nghĩ là nó thực sự hoàn hảo và đẹp như của nhiều người khác nhưng nó là ý tưởng và sự chân thành anh dành cho em, bé iu à. Anh hy vọng em sẽ thích nó nhé, à mà quên nếu em thích nó thì em hãy đặt lên môi anh một nụ hôn thay cho những lời em muốn nói nhaaa 💖";
+const textElement = document.getElementById("typing-text");
+let index = 0;
+function typeWriter() {
+  if(index < content.length){
+    textElement.textContent += content.charAt(index);
+    index++;
+    setTimeout(typeWriter, 80);
+  } else {
+    document.getElementById("next-btn").style.display = "inline-block";
+  }
+}
+window.addEventListener("load", typeWriter);
+
+/* ===== Trái tim bay ===== */
+const heartContainer = document.getElementById("hearts-container");
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.textContent = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = Math.random() * 100 + "vh";
+  heart.style.fontSize = (Math.random()*1.5+1)+"rem";
+  heart.style.animationDuration = (Math.random()*3+3)+"s";
+  heartContainer.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,800);
+
+/* ===== Ảnh trôi nổi ===== */
+const imageContainer = document.getElementById("floating-images");
+const imageList = [
+  "static/anh1.jpg","static/anh2.jpg","static/anh3.jpg","static/anh4.jpg","static/anh5.jpg",
+  "static/anh6.jpg","static/anh7.jpg","static/anh8.jpg","static/anh10.jpg","static/anh11.jpg",
+  "static/anh12.jpg","static/anh13.jpg","static/anh14.jpg","static/anh15.jpg"
+];
+function createFloatingImage(){
+  const img = document.createElement("img");
+  img.src = imageList[Math.floor(Math.random()*imageList.length)];
+  img.classList.add("floating-img");
+  img.style.left = Math.random()*100+"vw";
+  img.style.top = Math.random()*100+"vh";
+  img.style.width = (Math.random()*80+40)+"px";
+  img.style.opacity = Math.random()*0.8+0.2;
+  img.style.animationDuration = (Math.random()*6+4)+"s";
+  imageContainer.appendChild(img);
+  setTimeout(()=>img.remove(),10000);
+}
+const imageInterval = setInterval(createFloatingImage,1000);
+
+/* ===== Chuyển sang màn hình 2 ===== */
+document.getElementById("next-btn").addEventListener("click", function(){
+  const mainContent = document.querySelector(".typing-container");
+  const title = document.querySelector("h1");
+  const button = document.getElementById("next-btn");
+  const second = document.getElementById("second-screen");
+
+  mainContent.classList.add("fade-out");
+  title.classList.add("fade-out");
+  button.classList.add("fade-out");
+
+  setTimeout(()=>{
+    mainContent.style.display = "none";
+    title.style.display = "none";
+    button.style.display = "none";
+
+    second.style.display = "block";
+    second.classList.add("fade-in");
+
+    clearInterval(imageInterval);
+    document.getElementById("floating-images").innerHTML = "";
+
+    const bike = document.getElementById("bike-scene");
+    const speech = document.getElementById("speech-bubble");
+
+    // Xe chạy + rung
+    second.style.animation = "driveIn 6s linear forwards";
+    bike.style.animation = "buzz 0.1s linear infinite";
+
+    setTimeout(()=>{
+      bike.style.animation = "none";
+      bike.style.transition = "all 1s ease-out";
+      bike.style.left = "-150px";
+      bike.style.bottom = "-150px";
+      bike.style.top = "auto";
+      bike.style.transform = "scale(1.2)";
+    }, 6200);
+
+    // Sau khi hiệu ứng xe chạy xong
+    second.addEventListener("animationend", (event)=>{
+      if(event.animationName === "driveIn"){
+        // Hiển thị bubble + typewriter
+        speech.style.opacity = 1;
+        speech.style.transform = "translateX(0)";
+
+        const bubbleText = "💖 Chúng ta cùng nhau đi du lịch và khám phá Ninh Bình nhé!";
+        let bubbleIndex = 0;
+        function typeBubble(){
+          if(bubbleIndex < bubbleText.length){
+            speech.textContent += bubbleText.charAt(bubbleIndex);
+            bubbleIndex++;
+            setTimeout(typeBubble,50);
+          }
+        }
+        typeBubble();
+
+        // Hiện nút “Tiếp tục”
+        const nextBtn2 = document.getElementById("next-btn-2");
+        nextBtn2.style.display = "inline-block";
+        nextBtn2.style.opacity = 0;
+        setTimeout(() => { nextBtn2.style.opacity = 1; }, 1500);
+
+        /* ===== Chuyển sang màn hình 3 ===== */
+        nextBtn2.addEventListener("click", function() {
+          const second = document.getElementById("second-screen");
+          const third = document.getElementById("third-screen");
+          const bike = document.getElementById("bike-scene");
+          const speech = document.getElementById("speech-bubble");
+          const nextBtn2 = document.getElementById("next-btn-2");
+
+          speech.style.opacity = 0;
+          nextBtn2.style.opacity = 0;
+
+          // Xe di chuyển giữa rồi thu nhỏ biến mất
+          bike.style.transition = "all 0.6s ease-in-out";
+          bike.style.left = "30%";
+          bike.style.bottom = "40%";
+          bike.style.transform = "translate(-50%, 0) scale(1.5)";
+          
+          setTimeout(() => {
+            bike.style.transition = "all 0.4s ease-in";
+            bike.style.transform = "translate(-50%, 0) scale(0.3)";
+            bike.style.opacity = 0;
+          }, 500);
+
+          // Hiện màn hình 3
+          setTimeout(() => {
+            second.style.display = "none";
+            third.style.display = "block";
+            third.classList.add("fade-in");
+
+            const bikeThird = document.getElementById("bike-third");
+            const thirdContent = document.querySelector(".third-content");
+
+            bikeThird.style.position = "fixed";
+            bikeThird.style.bottom = "25%";
+            bikeThird.style.left = "-400px";
+            bikeThird.style.opacity = 0;
+            bikeThird.style.transform = "scale(1.1)";
+            bikeThird.style.transition = "left 2s ease-in-out, opacity 1s ease";
+
+            // Cho xe chạy vào
+            setTimeout(() => {
+              bikeThird.style.opacity = 1;
+              bikeThird.style.left = "10%";
+            }, 100);
+
+            // Sau khi xe vào → hiện video
+            setTimeout(() => {
+              thirdContent.classList.add("active");
+              document.querySelector(".video-frame").classList.add("show-video");
+            }, 2500);
+
+            // Text xuất hiện trên xe
+            setTimeout(() => {
+              const bikeText = document.getElementById("bike-text");
+              const lines = [
+                "💖5h mình sẽ xuất phát từ Hà Nội",
+                      " Hành trình bắt đầu! 💖",
+              ];
+
+              let line = 0, char = 0;
+              bikeText.style.opacity = 1;
+
+              function typeLine() {
+                if (line < lines.length) {
+                  if (char < lines[line].length) {
+                    bikeText.innerHTML += lines[line][char];
+                    char++;
+                    setTimeout(typeLine, 80);
+                  } else {
+                    bikeText.innerHTML += "<br>";
+                    line++;
+                    char = 0;
+                    setTimeout(typeLine, 500);
+                  }
+                } else {
+                  // Khi text gõ xong hiện nút “Tiếp tục”
+                  const nextBtn3 = document.getElementById("next-btn-3");
+                  nextBtn3.style.display = "inline-block"; // bật hiển thị
+                  nextBtn3.style.opacity = 1;              // hiện lên
+                  nextBtn3.style.pointerEvents = "auto";  // cho phép click
+                  nextBtn3.style.zIndex = 20;  
+                }
+                
+              }
+              typeLine();
+              document.getElementById("next-btn-3").addEventListener("click", () => {
+                const third = document.getElementById("third-screen");
+                const fourth = document.getElementById("fourth-screen");
+                third.classList.add("zoom-fade-out");
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                //burstPetals(centerX, centerY, 30, 50); // giảm interval 1 chút cho hoa xuất hiện nhanh hơn
+
+                setTimeout(() => {
+                  third.style.display = "none";
+                  fourth.style.display = "block";
+                  fourth.classList.add("fade-in-screen");
+                  startFourthScene();
+                  burstPetals(window.innerWidth/2, window.innerHeight/2);
+                }, 1800);
+              });
+              
+
+            }, 4000);
+          }, 1100);
+        }, { once: true }); // chỉ gắn 1 lần
+      }
+    });
+  }, 1000);
+});
+/* ===== Hiệu ứng hoa nở ===== */
+function createPetal(x, y) {
+  const petal = document.createElement("div");
+  petal.classList.add("petal");
+  petal.textContent = "🌸";
+  petal.style.left = `${x}px`;
+  petal.style.top = `${y}px`;
+  petal.style.color = ["#ffb6c1", "#ff69b4", "#ffc0cb", "#ff1493"][Math.floor(Math.random() * 4)];
+  petal.style.fontSize = (Math.random() * 1.5 + 1) + "rem";
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 2000);
+}
+
+
+/* Tạo hiệu ứng nở hoa mỗi khi chuyển cảnh */
+document.addEventListener("transitionend", (e) => {
+  if (e.propertyName === "opacity" && e.target.id === "fourth-screen") {
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        createPetal(
+          window.innerWidth / 2 + (Math.random() * 300 - 150),
+          window.innerHeight / 2 + (Math.random() * 200 - 100)
+        );
+      }, i * 80);
+    }
+  }
+});
+function burstPetals(centerX, centerY, count = 30, interval = 80) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      createPetal(
+        centerX + (Math.random() * 300 - 150),
+        centerY + (Math.random() * 200 - 100)
+      );
+    }, i * interval);
+  }
+}
+function createParticleBurst(x, y, count = 15, char = '💖') {
+  // THÊM DÒNG NÀY VÀO ĐẦU HÀM createParticleBurst để lấy element của màn hình 4
+  const fourthScreenElement = document.getElementById("fourth-screen");
+
+  // Kiểm tra xem element có tồn tại không
+  if (!fourthScreenElement) {
+    console.error("Màn hình thứ 4 không tìm thấy để tạo particle burst. Không thể thêm hạt.");
+    return; // Dừng hàm nếu không tìm thấy màn hình
+  }
+    for (let i = 0; i < count; i++) {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.textContent = char;
+      particle.style.left = `${x}px`;
+      particle.style.top = `${y}px`;
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = Math.random() * 50 + 20;
+      const targetX = distance * Math.cos(angle);
+      const targetY = distance * Math.sin(angle);
+      particle.style.setProperty('--x', `${targetX}px`);
+      particle.style.setProperty('--y', `${targetY}px`);
+      fourthScreenElement.appendChild(particle);
+      setTimeout(() => particle.remove(), 1000);
+    }
+  }
+// ==== Hàm tạo particle burst ====
+function startFourthScene() {
+  const fourth = document.getElementById("fourth-screen");
+  const bike = document.getElementById("bike-fourth");
+  const grid = document.getElementById("location-grid");
+  const locations = document.querySelectorAll(".location");
+
+  // Đảm bảo ẩn tất cả ảnh và tên trước khi bắt đầu
+  locations.forEach(loc => {
+    loc.classList.remove("show");
+    const nameTag = loc.parentElement.querySelector(".place-name");
+    if (nameTag) nameTag.classList.remove("show");
+  });
+
+  fourth.style.display = "block";
+  fourth.style.opacity = 1;
+
+  const rect = grid.getBoundingClientRect();
+  const topGridY = rect.top + window.scrollY;
+  const bottomGridY = rect.bottom + window.scrollY;
+
+  const speed = 7; // Tốc độ xe (điều chỉnh nếu cần)
+  const revealThreshold = 180; // Khoảng cách xe đến ảnh để ảnh hiện ra
+
+  // Hàm để tạo hiệu ứng hạt nổ khi xe đi qua ảnh
+  
+
+
+  // --- Bắt đầu lái xe cho hàng trên (từ trái sang phải) ---
+  function driveTopRow() {
+    bike.src = "static/anh16.png"; // Xe bình thường
+    bike.style.transform = "none"; // Đảm bảo không bị lật
+    bike.style.opacity = 1;
+
+    let x = -150; // Bắt đầu ngoài màn hình bên trái
+    const y = topGridY - 70; // Vị trí y cho hàng trên
+
+    bike.style.left = `${x}px`;
+    bike.style.top = `${y}px`;
+
+    const topLocations = Array.from(locations).slice(0, 3);
+    const revealedTopImages = new Set(); // Theo dõi ảnh đã hiện
+
+    const topRowInterval = setInterval(() => {
+      x += speed;
+      bike.style.left = `${x}px`;
+
+      // Kiểm tra và hiển thị TẤT CẢ các ảnh trong hàng
+      topLocations.forEach(loc => {
+        const nameTag = loc.parentElement.querySelector(".place-name");
+        const imgRect = loc.getBoundingClientRect();
+        const imgCenterX = imgRect.left + imgRect.width / 2 + window.scrollX;
+        const imgCenterY = imgRect.top + imgRect.height / 2 + window.scrollY;
+
+        // Nếu xe đến gần ảnh và ảnh chưa được hiển thị
+        if (x > imgCenterX - revealThreshold && !revealedTopImages.has(loc)) {
+          loc.classList.add("show");
+          if (nameTag) nameTag.classList.add("show");
+          createParticleBurst(imgCenterX, imgCenterY); // Tạo hiệu ứng burst
+          revealedTopImages.add(loc);
+        }
+      });
+
+      // Khi xe đi hết màn hình bên phải
+      if (x > window.innerWidth + 100) {
+        clearInterval(topRowInterval);
+        bike.style.opacity = 0; // Ẩn xe đi sau khi ra khỏi màn hình
+
+        // Sau khi xe hàng trên biến mất, bắt đầu hàng dưới
+        setTimeout(driveBottomRow, 1000); // Khoảng trễ trước khi xe hàng dưới xuất hiện
+      }
+    }, 30);
+  }
+
+  // --- Bắt đầu lái xe cho hàng dưới (từ phải sang trái) ---
+  function driveBottomRow() {
+    bike.src = "static/anh16.png"; // Vẫn dùng ảnh bình thường
+    bike.style.transform = "scaleX(-1)"; // Lật xe để nó hướng sang trái
+    bike.style.opacity = 1;
+
+    let x = window.innerWidth + 150; // Bắt đầu ngoài màn hình bên phải
+    const y = bottomGridY - 30; // Vị trí y cho hàng dưới
+
+    bike.style.left = `${x}px`;
+    bike.style.top = `${y}px`;
+
+    const bottomLocations = Array.from(locations).slice(3, 6);
+    const revealedBottomImages = new Set(); // Theo dõi ảnh đã hiện
+
+    const bottomRowInterval = setInterval(() => {
+      x -= speed;
+      bike.style.left = `${x}px`;
+
+      // Kiểm tra và hiển thị TẤT CẢ các ảnh trong hàng
+      bottomLocations.forEach(loc => {
+        const nameTag = loc.parentElement.querySelector(".place-name");
+        const imgRect = loc.getBoundingClientRect();
+        const imgCenterX = imgRect.left + imgRect.width / 2 + window.scrollX;
+        const imgCenterY = imgRect.top + imgRect.height / 2 + window.scrollY;
+
+        // Nếu xe đến gần ảnh (từ bên phải) và ảnh chưa được hiển thị
+        // Lưu ý: điều kiện "x < imgCenterX + revealThreshold" để kiểm tra xe đi từ phải qua trái
+        if (x < imgCenterX + revealThreshold && !revealedBottomImages.has(loc)) {
+          loc.classList.add("show");
+          if (nameTag) nameTag.classList.add("show");
+          createParticleBurst(imgCenterX, imgCenterY); // Tạo hiệu ứng burst
+          revealedBottomImages.add(loc);
+        }
+      });
+
+      // Khi xe đi hết màn hình bên trái
+      if (x < -100) {
+        clearInterval(bottomRowInterval);
+        bike.style.opacity = 0; // Ẩn xe đi sau khi ra khỏi màn hình
+        showFinalText(); // Gọi hàm cuối cùng
+      }
+    }, 30);
+  }
+
+  // Bắt đầu chuỗi animation từ hàng trên
+  driveTopRow();
+}
+
+function showFinalText() {
+  console.log("Xe đã hoàn thành hành trình và biến mất ✨");
+
+  const finalTypingElement = document.getElementById("final-typing-text");
+  const finalContent = "Cảm ơn em sẽ đồng hành cùng anh trên chuyến đi lần này ! 💖";
+  let finalIndex = 0;
+
+  const nextBtn4 = document.getElementById("next-btn-4");
+
+  finalTypingElement.style.opacity = 1;
+
+  function typeFinalMessage() {
+    if (finalIndex < finalContent.length) {
+      finalTypingElement.textContent += finalContent.charAt(finalIndex);
+      finalIndex++;
+      setTimeout(typeFinalMessage, 80);
+    } else {
+      setTimeout(() => { // setTimeout này để nút "next-btn-4" hiện ra sau một khoảng trễ
+        nextBtn4.style.display = "inline-block";
+        nextBtn4.classList.add("show"); // Đảm bảo nút này có transition cho opacity/transform
+
+        document.getElementById("next-btn-4").addEventListener("click", () => {
+          console.log("Nút next-btn-4 đã được click!");
+          const fourth = document.getElementById('fourth-screen');
+          const fifth = document.getElementById('fifth-screen');
+
+          if (!fifth) {
+              console.error("Lỗi: Không tìm thấy màn hình thứ 5!");
+              return;
+          }
+
+          console.log("Thêm class zoom-fade-heart-out vào fourth-screen.");
+          fourth.classList.add('fourth-screen', 'zoom-fade-heart-out');
+
+          const btnRect = document.getElementById("next-btn-4").getBoundingClientRect();
+          createParticleBurst(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2, 20, '💖');
+          console.log("Đã tạo particle burst.");
+
+          const animationDuration = 2500;
+
+          console.log(`Chờ ${animationDuration}ms để animation 'zoomFadeHeartOut' kết thúc.`);
+          setTimeout(() => {
+              console.log("setTimeout đã kích hoạt. Chuẩn bị hiển thị màn hình 5.");
+              fourth.style.display = 'none';
+              fifth.style.display = 'flex';
+              fifth.classList.add('fade-in');
+              console.log("Đã thêm class 'fade-in' vào màn hình 5.");
+
+              const envelopeWrapper = document.getElementById('envelope-wrapper');
+              envelopeWrapper.addEventListener('click', openLoveLetter, { once: true });
+              console.log("Đã gán sự kiện click cho envelopeWrapper (chứa CSS envelope).");
+
+          }, animationDuration);
+
+          console.log("Đã gắn logic chuyển màn hình (dùng setTimeout).");
+        }); // <-- Dấu đóng cho event listener của nextBtn4
+
+        // Hàm openLoveLetter NÊN ĐƯỢC ĐỊNH NGHĨA NGOÀI scope này
+        // hoặc nếu bạn muốn nó là cục bộ, nó cần được đặt đúng chỗ.
+        // Hiện tại, nó đang nằm sai vị trí, làm rối scope và gây lỗi.
+        // Tôi sẽ đưa nó ra ngoài hàm showFinalText để nó là một hàm toàn cục (hoặc gần toàn cục)
+        // Đây là lý do chính gây lỗi thiếu ngoặc.
+      }, 1000); // <-- Dấu đóng cho setTimeout của nextBtn4
+    }
+  }
+
+  // Gọi hàm typeFinalMessage để bắt đầu gõ chữ
+  typeFinalMessage();
+}
+
+// Hàm openLoveLetter ĐƯỢC ĐẶT RA NGOÀI HÀM showFinalText
+// Đây là cách đúng để các hàm có thể gọi lẫn nhau mà không bị lỗi scope.
+function openLoveLetter() {
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const letterCardBackground = document.getElementById('letter-card-background');
+    const letterTypingArea = document.getElementById('letter-typing-area');
+
+    envelopeWrapper.classList.add('open');
+    console.log("Phong bì đang mở (các nắp và thân phong bì đang biến mất).");
+
+    setTimeout(() => {
+        letterCardBackground.style.opacity = 1;
+        letterCardBackground.style.pointerEvents = 'auto';
+        letterCardBackground.style.transform = 'translate(-50%, -50%) scale(1.05)';
+        console.log("Tấm thiệp nền trắng hiện ra.");
+
+        setTimeout(() => {
+            const letterText = `
+Bé yêu của anh,
+
+Anh không biết phải bắt đầu từ đâu để diễn tả hết những gì anh đang suy nghĩ và cảm nhận nữa, hai năm mình bên nhau, cũng đã trải qua nhiều thăng trầm, đã có những kỉ niệm vui, những lúc buồn và cả những lúc giận hờn vu vơ, nhưng nó càng làm cho anh trân trọng em hơn, yêu em nhiều hơn. Anh biết anh không phải là người hoàn hảo, anh có nhiều khuyết điểm và có những lúc làm em buồn, anh xin lỗi vì điều đó, anh sẽ cố gắng nhiều hơn để trở thành một người đàn ông tốt hơn, sẽ là chỗ dựa vững chắc cho em, sẽ luôn bên cạnh và chăm sóc em thật tốt. Anh thật mừng vì đã gặp được em, đó là điều may mắn trong cuộc đời anh rồi, nhưng giờ đây anh cảm thấy rất sợ và anh đã suy nghĩ rất nhiều, anh nghĩ đến khung cảnh là em sẽ rời xa anh một ngày nào đó, anh không thể tưởng tượng được cuộc sống của anh sẽ ra sao nếu thiếu em, anh không muốn mất em, anh muốn được bên em mãi mãi, anh muốn cùng em xây dựng một tổ ấm hạnh phúc, anh muốn chăm sóc và bảo vệ em suốt cuộc đời này. Anh yêu em rất nhiều, hơn cả những gì anh có thể diễn tả bằng lời nói hay hành động. Anh yêu em vì con người em, vì tâm hồn em, vì tất cả những gì em là. Anh yêu em vì em đã làm cho cuộc sống của anh trở nên ý nghĩa và trọn vẹn hơn. Anh yêu em vì em là người duy nhất mà anh muốn dành trọn trái tim và cuộc đời mình. Anh nghĩ cũng đã xuôi rồi anh đau thì em cũng sẽ đau như vậy, em đau thì anh cũng sẽ đau như vậy, thế nên điều chúng ta cần làm bây giờ là cố gắng hết sức và thể hiện bằng sự chân thành nhất để giữ gìn và phát triển tình yêu này, anh tin rằng với tình yêu và sự nỗ lực của cả hai, chúng ta sẽ vượt qua mọi khó khăn và thử thách em nhé 💖. Còn giờ em cũng đừng suy nghĩ gì mà cứ tận hưởng tình yêu mà anh dành cho em, em hãy click thêm một lần vào bức thư một lần nữa đi vẫn còn điều bất ngờ dành cho em đấy.
+
+Mãi mãi bên em,
+Anh
+`;
+            letterTypingArea.textContent = '';
+            let letterIndex = 0;
+
+            function typeLetter() {
+                if (letterIndex < letterText.length) {
+                    letterTypingArea.textContent += letterText.charAt(letterIndex);
+                    letterIndex++;
+                    setTimeout(typeLetter, 30);
+                } else {
+                    console.log("Đã gõ xong bức thư.");
+                    letterCardBackground.style.cursor = 'pointer';
+                    letterCardBackground.onclick = function() {
+                        console.log("Đã click vào tấm thiệp. Ẩn toàn bộ màn hình 5.");
+
+                        letterCardBackground.onclick = null;
+                        letterCardBackground.style.cursor = 'default';
+
+                        const fifthScreen = document.getElementById('fifth-screen');
+                        fifthScreen.style.transition = 'opacity 1.2s ease-out, transform 1.2s ease-out';
+                        fifthScreen.style.opacity = 0;
+                        fifthScreen.style.transform = 'scale(0.8)';
+
+                        // === THAY ĐỔI QUAN TRỌNG TẠI ĐÂY ===
+                        setTimeout(() => {
+                            fifthScreen.style.display = 'none';
+                            fifthScreen.style.pointerEvents = 'none';
+
+                            // --- HIỂN THỊ MÀN HÌNH 6 (VIDEO) ---
+                            const sixthScreen = document.getElementById('sixth-screen');
+                            sixthScreen.style.display = 'flex'; // Hiện màn hình 6
+                            sixthScreen.classList.add('active'); 
+                            setTimeout(() => {
+                                sixthScreen.style.opacity = 1; // Bắt đầu fade in
+                                // Hiện nút restart sau khi video và các animation khác đã hoàn tất
+                                const restartBtn = document.getElementById('restart-btn');
+                                restartBtn.style.display = 'inline-block';
+                                setTimeout(() => {
+                                    restartBtn.style.opacity = 1; // Fade in nút
+                                }, 2500); // Điều chỉnh thời gian này nếu video và tiêu đề mất nhiều thời gian hơn
+                            }, 50); // Khoảng trễ nhỏ để CSS display:flex kịp áp dụng trước khi fade in
+
+                            // Thêm sự kiện cho nút "Bắt đầu lại"
+                            document.getElementById('restart-btn').addEventListener('click', () => {
+                                window.location.reload(); // Tải lại trang để bắt đầu lại từ đầu
+                            });
+
+                        }, 1200); // Thời gian này phải khớp với transition của fifthScreen
+                    };
+                }
+            }
+            typeLetter();
+        }, 100);
+    }, 100);
+}
+</script>
+</body>
+</html>
